@@ -8,6 +8,8 @@
   const STORAGE_KEY = 'marririzi_ict_history_v1';
   const PROFILE_KEY = 'marririzi_ict_profile_v1';
   const THEME_KEY = 'marririzi_theme_v1';
+  // Paste your deployed Google Apps Script Web App URL (ending in /exec) below to auto-save class scores:
+  const GOOGLE_SHEET_URL = '';
   const LETTERS = ['A', 'B', 'C', 'D'];
 
   const state = {
@@ -408,6 +410,69 @@
     state.reviewFilter = 'all';
     renderResults();
     switchView('viewResults');
+
+    // Track quiz completion in Google Analytics (if loaded)
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'quiz_completed', {
+        quiz_mode: record.mode,
+        score_percent: record.percent,
+        question_count: record.total
+      });
+    }
+
+    syncResultToSheet(record, unitStats);
+  }
+
+  function syncResultToSheet(record, unitStats) {
+    const statusEl = $('resSyncStatus');
+    if (!GOOGLE_SHEET_URL) {
+      if (statusEl) statusEl.classList.add('hidden');
+      return;
+    }
+
+    const unitsSummary = ICT_UNITS
+      .filter(u => unitStats[u.id])
+      .map(u => `${u.shortName}: ${unitStats[u.id].correct}/${unitStats[u.id].total}`)
+      .join(' | ');
+
+    const payload = {
+      name: record.name,
+      roll: record.roll,
+      section: record.section,
+      mode: record.mode,
+      score: record.score,
+      total: record.total,
+      percent: record.percent,
+      grade: record.grade,
+      timeSec: record.timeSec,
+      units: unitsSummary
+    };
+
+    if (statusEl) {
+      statusEl.textContent = 'Saving score to class sheet…';
+      statusEl.style.color = 'var(--ink-muted)';
+      statusEl.classList.remove('hidden');
+    }
+
+    // Use text/plain + no-cors so Google Apps Script accepts POST without CORS preflight errors
+    fetch(GOOGLE_SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    })
+      .then(() => {
+        if (statusEl) {
+          statusEl.textContent = '✓ Score sent to class sheet';
+          statusEl.style.color = 'var(--success)';
+        }
+      })
+      .catch(() => {
+        if (statusEl) {
+          statusEl.textContent = 'Could not sync to class sheet (saved locally on this device).';
+          statusEl.style.color = 'var(--warning)';
+        }
+      });
   }
 
   function renderResults() {
