@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marririzi — Application of ICT Objective Quiz | UMT 1st Semester</title>
+  <meta name="description" content="Marririzi is an objective-based quiz website for UMT 1st semester Application of ICT students covering the full HEC/UMT 3(2+1) syllabus with MCQs, True/False, instant grading, and class score export." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://marri7i6.github.io/marririzi-ict-quiz/" />
+  <meta property="og:title" content="Marririzi — Application of ICT Objective Quiz (UMT 1st Semester)" />
+  <meta property="og:description" content="66 verified MCQs & True/False aligned with the UMT/HEC Application of ICT 3(2+1) syllabus. Exam & Practice modes with instant grading and CSV score export." />
+  <meta property="og:image" content="https://marri7i6.github.io/marririzi-ict-quiz/assets/marririzi-thumbnail.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Marririzi — Application of ICT Objective Quiz" />
+  <meta name="twitter:image" content="https://marri7i6.github.io/marririzi-ict-quiz/assets/marririzi-thumbnail.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button id="brandHomeBtn" type="button" class="brand-btn" aria-label="Marririzi Home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <div>
+          <div class="brand-title">Marririzi</div>
+          <div class="brand-sub">UMT · Application of ICT (1st Semester)</div>
+        </div>
+      </button>
+
+      <!-- Quiz Active Meta -->
+      <div id="headerQuizMeta" class="header-actions hidden">
+        <span id="headerProgressText" class="header-progress-text tabular">Q 1 / 20</span>
+        <div id="timerBadge" class="timer-pill hidden" aria-live="polite">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span id="timerValue" class="tabular">20:00</span>
+        </div>
+        <button id="headerFinishBtn" type="button" class="btn btn-subtle">Submit</button>
+      </div>
+
+      <!-- Home Actions -->
+      <div id="headerHomeMeta" class="header-actions">
+        <button id="openSyllabusBtn" type="button" class="btn">Syllabus</button>
+        <button id="openHistoryBtn" type="button" class="btn">
+          Scores
+          <span id="historyCountBadge" class="count-pill tabular hidden">0</span>
+        </button>
+        <button id="themeToggleBtn" type="button" class="btn btn-icon" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"></svg>
+        </button>
+      </div>
+    </div>
+    <div id="topProgress" class="top-progress hidden">
+      <div id="topProgressFill" class="top-progress-fill"></div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+
+    <!-- ======================= SETUP VIEW ======================= -->
+    <section id="viewSetup" class="view-panel">
+      <div class="hero-banner">
+        <img
+          src="assets/marririzi-thumbnail.jpg"
+          alt="Marririzi — Application of ICT Quiz, UMT 1st Semester Objective Assessment"
+          class="hero-banner-img"
+        />
+      </div>
+      <div class="hero-block">
+        <h1>Application of ICT Objective Quiz</h1>
+        <p>Welcome to <strong>Marririzi</strong> — an objective-based classroom quiz platform aligned with the UMT &amp; HEC 1st semester <em>Applications of ICT (3: 2+1)</em> syllabus.</p>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-card">
+          <div class="stat-num tabular" id="statTotalQ">66</div>
+          <div class="stat-label">Verified objective questions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num tabular">6</div>
+          <div class="stat-label">UMT / HEC syllabus units</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num tabular">2</div>
+          <div class="stat-label">Exam &amp; Practice modes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num tabular" id="statAttempts">0</div>
+          <div class="stat-label">Class scores saved</div>
+        </div>
+      </div>
+
+      <div class="grid-layout">
+        <div class="stack-md">
+          <div class="card">
+            <div class="card-head">
+              <h2>Student Details</h2>
+              <span class="card-note">Printed on your result slip &amp; CSV export</span>
+            </div>
+            <div class="form-grid-3">
+              <label class="field">
+                <span class="field-label">Full Name</span>
+                <input id="studentName" type="text" class="input" placeholder="e.g. Ayesha Khan" />
+              </label>
+              <label class="field">
+                <span class="field-label">Roll Number</span>
+                <input id="studentRoll" type="text" class="input" placeholder="e.g. F2026-BSCS-014" />
+              </label>
+              <label class="field">
+                <span class="field-label">Section</span>
+                <input id="studentSection" type="text" class="input" placeholder="e.g. A / Morning" />
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Syllabus Units</h2>
+              <div style="display:flex;align-items:center;gap:0.55rem;">
+                <button id="selectAllUnitsBtn" type="button" class="btn-link">Select all</button>
+                <span style="color:var(--line);">|</span>
+                <button id="clearUnitsBtn" type="button" class="btn-link muted">Clear</button>
+              </div>
+            </div>
+            <div id="unitGrid" class="unit-grid"></div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="card stack-md">
+            <h2 style="margin:0;font-size:0.92rem;font-weight:700;">Quiz Settings</h2>
+
+            <div>
+              <div class="field-label" style="margin-bottom:0.35rem;">Mode</div>
+              <div class="mode-toggle">
+                <button type="button" data-mode="exam" class="mode-btn active">Exam Mode</button>
+                <button type="button" data-mode="practice" class="mode-btn">Practice Mode</button>
+              </div>
+              <p id="modeDesc" class="mode-hint">Answers stay hidden until you submit. Best for real class quizzes.</p>
+            </div>
+
+            <label class="field">
+              <span class="field-label">Objective Format</span>
+              <select id="typeSelect" class="select">
+                <option value="all">All Objective (MCQ + True/False)</option>
+                <option value="mcq">MCQs Only (4 options)</option>
+                <option value="tf">True / False Only</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Number of Questions</span>
+              <select id="countSelect" class="select">
+                <option value="10">10 questions</option>
+                <option value="20" selected>20 questions</option>
+                <option value="30">30 questions</option>
+                <option value="50">50 questions</option>
+                <option value="all">All matching questions</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field-label">Time Limit</span>
+              <select id="timerSelect" class="select">
+                <option value="auto" selected>Auto (1 min per question)</option>
+                <option value="10">10 minutes</option>
+                <option value="20">20 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="0">Untimed</option>
+              </select>
+            </label>
+
+            <label class="checkbox-row">
+              <span>Shuffle questions &amp; choices</span>
+              <input id="shuffleToggle" type="checkbox" checked />
+            </label>
+
+            <div>
+              <div class="pool-bar">
+                <span>Available in selection</span>
+                <strong id="matchingPoolCount" class="tabular">66 questions</strong>
+              </div>
+              <button id="startQuizBtn" type="button" class="btn btn-primary btn-lg" style="margin-top:0.75rem;">Start Quiz</button>
+              <p id="setupWarning" class="warning-msg hidden"></p>
+            </div>
+          </div>
+
+          <p class="kbd-hint">
+            Shortcuts during quiz: <kbd>1–4</kbd> or <kbd>A–D</kbd> answer · <kbd>F</kbd> flag · <kbd>←/→</kbd> navigate.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================= QUIZ VIEW ======================= -->
+    <section id="viewQuiz" class="view-panel hidden">
+      <div class="grid-layout">
+        <article class="card">
+          <div class="quiz-top">
+            <div class="meta-badges">
+              <strong id="qNumberBadge" class="tabular">Question 1 of 20</strong>
+              <span id="qUnitBadge" class="badge badge-unit">Unit 01</span>
+              <span id="qDiffBadge" class="badge badge-diff">Easy</span>
+            </div>
+            <button id="flagBtn" type="button" class="flag-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+              <span id="flagBtnLabel">Flag</span>
+            </button>
+          </div>
+
+          <h2 id="qText" class="q-title"></h2>
+          <pre id="qSnippet" class="q-snippet hidden"></pre>
+
+          <div id="optionsContainer" class="options-list" role="radiogroup" aria-label="Answer options"></div>
+
+          <div id="practiceFeedback" class="practice-feedback hidden">
+            <div id="practiceFeedbackTitle" class="fb-title"></div>
+            <div id="practiceFeedbackText"></div>
+          </div>
+
+          <div class="quiz-footer">
+            <button id="prevBtn" type="button" class="btn btn-subtle">← Previous</button>
+            <button id="clearChoiceBtn" type="button" class="btn-link muted">Clear selection</button>
+            <button id="nextBtn" type="button" class="btn btn-primary">Next →</button>
+          </div>
+        </article>
+
+        <aside class="card">
+          <div class="card-head" style="margin-bottom:0.75rem;">
+            <h2 style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-muted);">Question Navigator</h2>
+            <span id="navAnsweredSummary" class="card-note tabular">0 / 20 answered</span>
+          </div>
+          <div id="navGrid" class="nav-grid"></div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="dot ans"></span>Answered</span>
+            <span class="legend-item"><span class="dot flg"></span>Flagged</span>
+            <span class="legend-item"><span class="dot un"></span>Unseen</span>
+          </div>
+          <button id="sideSubmitBtn" type="button" class="btn btn-subtle" style="width:100%;">Review &amp; Submit Quiz</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================= RESULTS VIEW ======================= -->
+    <section id="viewResults" class="view-panel hidden stack-md">
+      <div class="card">
+        <div class="result-top">
+          <div>
+            <div class="result-kicker">Marririzi · Quiz Result Slip</div>
+            <h1 id="resHeadline">Well done!</h1>
+            <p id="resStudentLine" class="result-sub"></p>
+          </div>
+          <div class="result-actions no-print">
+            <button id="copySlipBtn" type="button" class="btn btn-subtle">Copy Result Slip</button>
+            <button id="printSlipBtn" type="button" class="btn btn-subtle">Print / PDF</button>
+            <button id="retakeQuizBtn" type="button" class="btn btn-primary">New Quiz</button>
+          </div>
+        </div>
+
+        <div class="result-metrics">
+          <div class="metric-box">
+            <div class="metric-label">Score</div>
+            <div id="resScore" class="metric-val tabular">0 / 0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Percentage</div>
+            <div id="resPercent" class="metric-val tabular">0%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Est. UMT Grade</div>
+            <div id="resGrade" class="metric-val tabular">—</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Time Taken</div>
+            <div id="resTime" class="metric-val tabular">00:00</div>
+          </div>
+        </div>
+
+        <div class="result-summary-line">
+          <span id="resCorrectChip" class="text-ok tabular">0 Correct</span>
+          <span id="resWrongChip" class="text-err tabular">0 Wrong</span>
+          <span id="resBlankChip" class="tabular">0 Unanswered</span>
+          <span>· Practice grade estimate (A ≥ 86%, B ≥ 70%, C ≥ 58%, D ≥ 50%).</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Performance by Syllabus Unit</h2>
+          <span class="card-note">Focus revision on lower bars</span>
+        </div>
+        <div id="unitBreakdown" class="breakdown-list"></div>
+      </div>
+
+      <div>
+        <div class="review-header">
+          <h2>Answer Review &amp; Explanations</h2>
+          <div class="filter-group no-print">
+            <button type="button" data-filter="all" class="filter-btn active">All</button>
+            <button type="button" data-filter="wrong" class="filter-btn">Wrong</button>
+            <button type="button" data-filter="correct" class="filter-btn">Correct</button>
+            <button type="button" data-filter="unanswered" class="filter-btn">Unanswered</button>
+            <button type="button" data-filter="flagged" class="filter-btn">Flagged</button>
+          </div>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <span><strong>Marririzi</strong> — Application of ICT Objective Quiz Platform (UMT 1st Semester)</span>
+      <span>Aligned with HEC UGE Policy V 1.1 · Runs offline in your browser</span>
+    </div>
+  </footer>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="submitModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="modal-box narrow">
+      <div class="modal-head">
+        <h3 id="submitModalTitle">Submit quiz now?</h3>
+      </div>
+      <p id="submitModalText" style="margin:0;font-size:0.88rem;color:var(--ink-muted);line-height:1.55;"></p>
+      <div class="modal-actions">
+        <button id="cancelSubmitBtn" type="button" class="btn">Keep Working</button>
+        <button id="confirmSubmitBtn" type="button" class="btn btn-primary">Submit &amp; Grade</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Syllabus Modal -->
+  <div id="syllabusModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="syllabusTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="syllabusTitle">UMT / HEC Application of ICT — 1st Semester Syllabus</h3>
+          <p class="modal-sub">Credit Hours: 3 (2 Theory + 1 Lab) · Covered Units &amp; Topics</p>
+        </div>
+        <button data-close="syllabusModal" type="button" class="btn">Close</button>
+      </div>
+      <div id="syllabusList"></div>
+    </div>
+  </div>
+
+  <!-- Class Scores / History Modal -->
+  <div id="historyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="historyTitle">Saved Class Scores</h3>
+          <p class="modal-sub">Saved locally in this browser. Export CSV to share with your CR or instructor.</p>
+        </div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button id="exportCsvBtn" type="button" class="btn btn-subtle">Export CSV</button>
+          <button id="clearHistoryBtn" type="button" class="btn btn-danger-text">Clear</button>
+          <button data-close="historyModal" type="button" class="btn">Close</button>
+        </div>
+      </div>
+      <div id="historyBody" class="table-wrap"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
